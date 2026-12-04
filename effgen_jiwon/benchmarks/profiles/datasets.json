@@ -1,0 +1,22 @@
+{
+  "math500": {
+    "count": 500,
+    "sha256": "aad761d18a90da3c55632e92a70ac65e94079493f84a5d30a5974d5feae26ddb"
+  },
+  "bb_easy": {
+    "count": 240,
+    "sha256": "541cdfaf24d62b2a5daa5e9b30cb9ec57a5b22b31e50b946122603c12712e689"
+  },
+  "simpleqa": {
+    "count": 500,
+    "sha256": "c777461bb0e7f1fafd515fcbe786144cab0688c62dc862dc51ad6053b8821b08"
+  },
+  "arc_c": {
+    "count": 300,
+    "sha256": "f02d3f8417016511ef35ffd7e7274781a01ab66a8b5a3b8ed9304c233ff0ffd0"
+  },
+  "longmemeval": {
+    "count": 500,
+    "sha256": "582f8e1c73c5e39e7dfb6a4617f7149f61ced50477e582a9a13e0ff7adf1482c"
+  }
+}

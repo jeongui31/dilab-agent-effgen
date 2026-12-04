@@ -1,0 +1,190 @@
+{
+  "name": "code-spec-small-stratified-seed42",
+  "model": "Qwen/Qwen2.5-3B-Instruct",
+  "base_url": "http://127.0.0.1:8000/v1",
+  "search": {
+    "package": "ddgs",
+    "version": "9.14.4",
+    "backend": "default-auto",
+    "max_results": 3
+  },
+  "generation": {
+    "temperature": 0.0,
+    "top_p": 0.9,
+    "top_k": 50,
+    "max_tokens": 2048,
+    "repetition_penalty": 1.0,
+    "seed": 42,
+    "stop_sequences": [
+      "\n\nObservation:",
+      "\n\nFinal Answer:"
+    ]
+  },
+  "server": {
+    "dtype": "half",
+    "quantization": null,
+    "seed": 42,
+    "max_model_len": 32768,
+    "gpu_memory_utilization": 0.9,
+    "tensor_parallel_size": 1
+  },
+  "routing": {
+    "implementation_revision": "public-default-policy",
+    "input": "agent.run task verbatim; excludes system prompt and tool schemas",
+    "hierarchical_threshold_basis": "Appendix D Algorithm 7 uses 9.0; figures also show 8.5",
+    "mode": "auto",
+    "complexity_threshold": 7.0,
+    "hierarchical_threshold": 9.0,
+    "max_sub_agents": 5,
+    "weights": {
+      "task_length": 0.15,
+      "num_requirements": 0.25,
+      "domain_breadth": 0.2,
+      "tool_requirements": 0.2,
+      "reasoning_depth": 0.2
+    },
+    "implementation": "public-default",
+    "score_original_task": false
+  },
+  "optimization": {
+    "model_size": "small",
+    "max_prompt_tokens": 1024,
+    "max_context_tokens": 2048,
+    "few_shot_examples": 2,
+    "chain_max_depth": 3,
+    "use_structured_output": true,
+    "compress_aggressively": false,
+    "use_bullet_points": true,
+    "simplify_language": true,
+    "remove_redundancy": true,
+    "target_compression_ratio": 0.7,
+    "scope": "system instructions only; original task preserved"
+  },
+  "memory": {
+    "short_term_max_tokens": 4096,
+    "short_term_max_messages": 100,
+    "summarization_threshold": 0.8,
+    "keep_recent_messages": 4,
+    "summary_budget_ratio": 0.4,
+    "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+    "similarity_threshold": 0.7,
+    "max_results": 10,
+    "decay_halflife_days": 7,
+    "weights": {
+      "recency": 0.3,
+      "frequency": 0.2,
+      "importance": 0.3,
+      "similarity": 0.2
+    },
+    "consolidation_interval": 50
+  },
+  "query_timeout_seconds": 300,
+  "model_transport_attempts": 3,
+  "startup_timeout_seconds": 600,
+  "max_iterations": 10,
+  "benchmarks": {
+    "math500": {
+      "file": "math500.jsonl",
+      "scorer": "math",
+      "count": 500,
+      "tools": [
+        "calculator",
+        "python_exec"
+      ],
+      "max_tool_calls": 10,
+      "tool_attempts": 3,
+      "mode": "auto",
+      "enable_memory": true,
+      "optimize_prompt": true,
+      "optimize_task": false,
+      "enable_sub_agents": true,
+      "context_budget": "auto"
+    },
+    "bb_easy": {
+      "file": "bb_easy.jsonl",
+      "scorer": "effgen-bb-easy",
+      "count": 240,
+      "tools": [
+        "python_exec"
+      ],
+      "max_tool_calls": 15,
+      "tool_attempts": 2,
+      "mode": "auto",
+      "enable_memory": true,
+      "optimize_prompt": true,
+      "optimize_task": false,
+      "enable_sub_agents": true,
+      "context_budget": "auto"
+    },
+    "simpleqa": {
+      "file": "simpleqa500_seed42.jsonl",
+      "scorer": "effgen-short-answer",
+      "count": 500,
+      "tools": [
+        "web_search"
+      ],
+      "max_tool_calls": 3,
+      "tool_attempts": 3,
+      "mode": "auto",
+      "enable_memory": true,
+      "optimize_prompt": true,
+      "optimize_task": false,
+      "enable_sub_agents": true,
+      "context_budget": "auto"
+    },
+    "longmemeval": {
+      "file": "longmemeval_oracle.jsonl",
+      "scorer": "effgen-longmemeval",
+      "count": 500,
+      "tools": [],
+      "max_tool_calls": 0,
+      "tool_attempts": 2,
+      "enable_memory": false,
+      "optimize_prompt": false,
+      "input_protocol": "public-harness-oracle-tail-12000-direct",
+      "mode": "single",
+      "enable_sub_agents": false
+    },
+    "arc_c": {
+      "file": "arc_c300_seed42.jsonl",
+      "scorer": "effgen-arc-c",
+      "count": 300,
+      "tools": [
+        "web_search"
+      ],
+      "max_tool_calls": 8,
+      "tool_attempts": 3,
+      "mode": "auto",
+      "enable_memory": true,
+      "optimize_prompt": true,
+      "optimize_task": false,
+      "enable_sub_agents": true,
+      "context_budget": "auto"
+    }
+  },
+  "declared_deviations": [
+    "Original experiment v0.2.10 runner/config/example bank is unavailable; neither arm is certified full paper reproduction.",
+    "Paper defines hierarchy threshold as 9 in Algorithm7 but 8.5 in figures; paper arm chooses Algorithm7=9.",
+    "Paper scoring sections T/Y conflict; primary scores use the same existing scorer in both arms for comparison.",
+    "Paper describes LongMemEval long-term memory, but exact evaluation integration is unavailable. No custom vector pipeline is invented.",
+    "Only SimpleQA has a supplied disjoint public few-shot bank. Other benchmarks do not receive invented demonstrations.",
+    "BB-Easy is the existing240 public generated cases, not paper500.",
+    "Optimizer chain_max_depth is not a cap on internal model reasoning or sub-agent nesting. No reasoning-chain runner exists in this evaluation path.",
+    "Current library prevents recursive child spawning; true recursive hierarchical execution is not reconstructed.",
+    "Parent query has300s limit; separate startup guard600s. Paper per-child timeout=parent/n is not implemented in the shared threaded model client.",
+    "Original paper sampled IDs and routing query assembly are unavailable; original full task (not system/tool schemas) is used for scoring.",
+    "Target compression ratio is recorded; current optimizer does not guarantee that ratio for a short prompt.",
+    "Per-tool budgets are shared across specialists; model may answer without using tools when the task permits."
+  ],
+  "comparison_variant": "code",
+  "sub_agent_depth": 3,
+  "child_iteration_policy": "public-specialization-defaults",
+  "common_protocol": [
+    "Same frozen input cases, gold answers, scorers, model, generation, web cache, tools and shared tool-call limits in both arms.",
+    "Model Qwen2.5-3B/FP16/vLLM, temperature0, top_p0.9, top_k50, max_tokens2048, repetition_penalty1, seed42.",
+    "ARC grade and SimpleQA topic proportional largest-remainder seed42 samples; no routing-percentage targeting.",
+    "One fresh agent per evaluation case. Current public scorers retained; not official SimpleQA/LongMemEval judges.",
+    "ReAct transport inheritance and nested ToolCall JSON serialization fixes are common to both arms.",
+    "Both arms use the same LongMemEval oracle history and SINGLE mode with memory and tools disabled."
+  ]
+}
