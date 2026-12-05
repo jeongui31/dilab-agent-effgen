@@ -1,0 +1,63 @@
+{
+  "condition": "1.3_mod",
+  "upstream": {
+    "repository": "https://github.com/ctrl-gaurav/effGen",
+    "tag": "v1.3.0",
+    "commit": "a98f74f8daeb73b0bd54c2fd7dd4b10506e63ca9"
+  },
+  "routing": {
+    "mode": "AUTO",
+    "strategy": "paper",
+    "complexity_threshold": 7.0,
+    "hierarchical_threshold": 9.0,
+    "max_parallel_agents": 5
+  },
+  "optimization": {
+    "target": "both",
+    "profile": "MEDIUM",
+    "preserve_format": true,
+    "max_prompt_tokens": 2048,
+    "max_context_tokens": 4096,
+    "target_compression_ratio": 0.8,
+    "longmemeval": "system"
+  },
+  "generation": {
+    "temperature": 0.0,
+    "top_p": 0.9,
+    "top_k": 50,
+    "repetition_penalty": 1.0,
+    "max_tokens": 2048,
+    "context_length": 16384,
+    "seed": 42,
+    "stop": ["\n\nObservation:", "\n\nFinal Answer:"],
+    "transport_retries": 2,
+    "request_timeout_s": 300
+  },
+  "benchmarks": {
+    "math500": {
+      "sample": {"count": 500, "seed": 42, "selected_ids_sha256": "4363aeb9b9b422027a37b4b5d35391b2b85daac0c1cd189091aeb291c15ee808"},
+      "tools": ["calculator", "python_exec"],
+      "budget": {"parent_iterations": 10, "child_iterations": 5, "tool_calls": 10, "tool_retries": 3, "task_timeout_s": 300}
+    },
+    "bb_easy": {
+      "sample": {"count": 500, "seed": 42, "selected_ids_sha256": "706867ff6347fc8528d7cea8f03383beb483ffd2cb1230f9255fcb55de275e82"},
+      "tools": ["python_exec"],
+      "budget": {"parent_iterations": 10, "child_iterations": 5, "tool_calls": 15, "tool_retries": 2, "task_timeout_s": 300}
+    },
+    "simpleqa": {
+      "sample": {"count": 500, "seed": 42, "selected_ids_sha256": "812c41a283cb758f345a406658a393d8a5df90f2026f587de7ce1c019a3f0793"},
+      "tools": ["web_search"],
+      "budget": {"parent_iterations": 10, "child_iterations": 5, "tool_calls": 3, "tool_retries": 3, "task_timeout_s": 300}
+    },
+    "longmemeval": {
+      "sample": {"count": 500, "seed": 42, "selected_ids_sha256": "72ca84db662281df7421403a044a9a6f8e0a75cfe77f53956b5b13bcf20be8a9"},
+      "tools": [],
+      "budget": {"parent_iterations": 10, "child_iterations": 5, "tool_calls": 5, "tool_retries": 2, "task_timeout_s": 300}
+    },
+    "arc_c": {
+      "sample": {"count": 300, "seed": 42, "selected_ids_sha256": "4ddad5dc5baf4fcad8db454801a7d402a0a93e487a06c05b943b0b22df77f0c5"},
+      "tools": ["knowledge_search"],
+      "budget": {"parent_iterations": 10, "child_iterations": 5, "tool_calls": 8, "tool_retries": 3, "task_timeout_s": 300}
+    }
+  }
+}

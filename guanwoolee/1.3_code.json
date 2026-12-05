@@ -1,0 +1,32 @@
+{
+  "condition": "1.3_code",
+  "upstream_commit": "a98f74f8daeb73b0bd54c2fd7dd4b10506e63ca9",
+  "sample_profile": "1.3_mod.json",
+  "agent": {
+    "mode": "SINGLE",
+    "prompt_optimization": "off",
+    "custom_routing": "off"
+  },
+  "official_defaults": {
+    "temperature": 0.1,
+    "top_p": 0.95,
+    "max_tokens": 1024,
+    "seed": 42,
+    "max_steps": 10,
+    "max_retries": 2,
+    "context_length": 16384,
+    "timeout_s": 300,
+    "concurrency": 8
+  },
+  "benchmarks": {
+    "math500": ["calculator"],
+    "bb_easy": ["python_exec"],
+    "simpleqa": ["web_search"],
+    "longmemeval": [],
+    "arc_c": ["knowledge_search"]
+  },
+  "tool_adapters": {
+    "python_exec": "isolated_system_python",
+    "knowledge_search": "shared_public_arc_challenge_bm25"
+  }
+}

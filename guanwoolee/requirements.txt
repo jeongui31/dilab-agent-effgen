@@ -1,0 +1,5 @@
+# Install the pinned EffGen checkout's own requirements before these.
+httpx==0.28.1
+ddgs==9.14.4
+nltk==3.9.4
+pyarrow==25.0.1
