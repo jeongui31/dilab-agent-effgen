@@ -1,0 +1,8 @@
+{
+  "selection": "seeded public generator, unique questions balanced by variation",
+  "source": "https://github.com/ctrl-gaurav/effGen/blob/a98f74f8daeb73b0bd54c2fd7dd4b10506e63ca9/tests/benchmarks/agentloop/harness/benchmarks/beyondbench.py",
+  "count": 500,
+  "seed": 42,
+  "selected_ids_sha256": "706867ff6347fc8528d7cea8f03383beb483ffd2cb1230f9255fcb55de275e82",
+  "samples_sha256": "9d7c49d443ba07cf862fba684f39bac2227edb312bcd52ea7846fe0cf48d2531"
+}
