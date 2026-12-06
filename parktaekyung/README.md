@@ -16,17 +16,12 @@ effGen은 [v1.3.0 태그 (커밋 a98f74f)](https://github.com/ctrl-gaurav/effGen
 | [rerun/make_team_samples.py](rerun/make_team_samples.py) | 팀 공유 `benchmark-datasets.zip`을 하네스 문항 형식(`data/team/*.jsonl`)으로 바꿉니다. |
 | [rerun/check_team.py](rerun/check_team.py) | 모델 호출 없이 한도 설정을 확인합니다. 부모 10회, 도구 한도를 부모·자식이 함께 세는지, 재시도, 문제 원문 매핑을 봅니다. |
 | [rerun/run_extra.sh](rerun/run_extra.sh) | 여러 조건을 한 번에 돌리는 스크립트입니다. |
-| [rerun/compare_cap.py](rerun/compare_cap.py) | 두 실행을 문항 단위로 비교합니다(정확도, McNemar, 분할 문항 수, 도구 호출 수). |
 | [rerun/rescore_t33.py](rerun/rescore_t33.py) | 저장된 답을 논문 부록 T.3.3 방식(마지막 숫자 비교)으로 다시 채점합니다. 모델 호출은 하지 않습니다. |
-| [rerun/collect_records.py](rerun/collect_records.py) | 실행 기록(조건, 프롬프트 최적화 결과, 라우팅, 도구 사용)을 공유용으로 모읍니다. |
 | [setup.sh](setup.sh) | 처음 한 번 실행하는 설치 스크립트입니다. effGen v1.3.0을 받고 가상환경 두 개(effGen, vLLM)를 만듭니다. |
+| [knowledge_db/build_knowledge_db.py](knowledge_db/build_knowledge_db.py) | `setup.sh`가 부르는 ARC-C 검색 도구용 지식 DB 생성 코드입니다. effGen에 공개돼 있지 않아 논문 §4.1 설명대로 만들었습니다. MATH-500·BB-Easy 실행에는 쓰이지 않습니다. |
 | [requirements-effgen.txt](requirements-effgen.txt) | 실제 실행에 쓴 effGen 가상환경의 패키지 목록(`pip freeze`)입니다. |
 
-그 밖의 파일은 같은 실험 전후에 쓴 것입니다.
-- **11월 초 첫 실행:** `run_cell.py`, `run_all.sh` 등 루트의 실행 스크립트로 돌렸습니다. 설명은 [KIT_README.md](KIT_README.md)와 [RESULTS.md](RESULTS.md)에 있습니다.
-- **11월 22일 이후 재실험:** [rerun/README.md](rerun/README.md)에 날짜별 조건이 기록돼 있습니다.
-- **분석 스크립트:** `analyze.py`, `trajectories.py`, `rerun/deep*.py`, `rerun/why_math.py` 등입니다.
-- **후속 연구:** `rf/`와 `rerun/rawtool.py`는 effGen 없이 모델과 도구만 붙여 도구 결과 활용을 보는 실험입니다.
+분석 스크립트는 올리지 않았습니다.
 
 ## 조건별 설정
 
